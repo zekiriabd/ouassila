@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet d'accueil — Ouassila Zekiri, assistante maternelle agréée à Saint-Germain-en-Laye</title>
+<meta name="description" content="Livret d'accueil destiné aux parents : présentation, familiarisation, journée type, repas, santé, sommeil et communication chez Ouassila Zekiri, assistante maternelle agréée à Saint-Germain-en-Laye (78).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Projet d'accueil — fichier autonome (HTML + CSS + SVG + JS)
+   Après vérification des points marqués « * » auprès de la PMI,
+   remplacer data-verif="on" par data-verif="off" sur <body>.
+   ============================================================ */
+:root{
+  --paper:#FFFBF5; --ink:#33303A; --muted:#756D78; --line:#EADFD2;
+  --terra:#D7835F; --sage:#7FA585; --sky:#6F9FC8; --sun:#E3AE3A; --plum:#9C7DB0;
+  --pw:210mm; --ph:297mm;
+  --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans:'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#ECE4D9;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+
+/* ---------- Barre d'outils ---------- */
+.toolbar{position:fixed;top:0;left:0;right:0;height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:rgba(255,251,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid #E3D7C8;z-index:20}
+.brand{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand strong{color:var(--ink);font-family:var(--serif);font-weight:600;font-size:16px}
+.tb-nav,.tb-actions{display:flex;align-items:center;gap:8px}
+#counter{min-width:64px;text-align:center;font-weight:700;font-size:14px;color:var(--muted)}
+button{font:inherit;cursor:pointer;border:1px solid #DCCFBF;background:#fff;color:var(--ink);border-radius:999px;padding:8px 15px;font-weight:700;font-size:14px;transition:background .2s,transform .1s}
+button:hover{background:#FFF3EA}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button.round{width:38px;height:38px;padding:0;font-size:20px;line-height:1}
+button.primary{background:var(--terra);border-color:var(--terra);color:#fff}
+button.primary:hover{background:#C66F4B}
+.dots{position:fixed;bottom:0;left:0;right:0;height:42px;display:flex;align-items:center;justify-content:center;gap:7px;z-index:20}
+.dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#CDBFAE}
+.dots button[aria-current="true"]{background:var(--terra);width:22px;border-radius:5px}
+
+/* ---------- Scène / livre ---------- */
+#stage{position:fixed;top:58px;bottom:42px;left:0;right:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#book{position:relative;width:var(--pw);height:var(--ph);zoom:var(--z,1)}
+.page{position:absolute;inset:0;width:var(--pw);height:var(--ph);background:var(--paper);box-shadow:0 14px 44px rgba(70,45,20,.20);overflow:hidden;opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .45s ease,transform .45s ease,visibility .45s}
+.page.active{opacity:1;visibility:visible;transform:none}
+.page.past{transform:translateX(-26px)}
+body.flow #stage{position:static;display:block;padding:76px 0 30px}
+body.flow #book{height:auto;margin:0 auto}
+body.flow .page{position:relative;opacity:1;visibility:visible;transform:none;margin:0 auto 26px}
+body.flow .dots,body.flow .tb-nav{display:none}
+
+/* ---------- Mise en page intérieure ---------- */
+.page[data-acc="terra"]{--acc:#D7835F;--acc-d:#A3552F;--acc-soft:#F8E6DB}
+.page[data-acc="sage"] {--acc:#7FA585;--acc-d:#4C7353;--acc-soft:#E5EFE3}
+.page[data-acc="sky"]  {--acc:#6F9FC8;--acc-d:#3C6A94;--acc-soft:#E3EDF7}
+.page[data-acc="sun"]  {--acc:#E3AE3A;--acc-d:#8E6612;--acc-soft:#FBF1D6}
+.page[data-acc="plum"] {--acc:#9C7DB0;--acc-d:#684A7D;--acc-soft:#F0E8F5}
+.inner{position:absolute;top:15mm;right:17mm;bottom:20mm;left:17mm;display:flex;flex-direction:column}
+.pf{position:absolute;left:17mm;right:17mm;bottom:8mm;display:flex;justify-content:space-between;align-items:center;font-size:7.8pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2.4mm}
+.pf b{color:var(--acc-d,var(--ink));font-weight:800}
+.corner{position:absolute;top:-28mm;right:-28mm;width:70mm;height:70mm;border-radius:50%;background:var(--acc-soft);opacity:.75}
+.ch{display:flex;align-items:center;gap:5mm;margin-bottom:4mm;position:relative}
+.ch-num{flex:none;width:15mm;height:15mm;border-radius:50%;background:var(--acc);color:#fff;font-family:var(--serif);font-weight:600;font-size:21pt;display:grid;place-items:center}
+.kicker{margin:0 0 .6mm;font-size:7.8pt;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--acc-d)}
+h1,h2,h3{font-family:var(--serif);color:var(--ink)}
+h2{font-weight:600;font-size:25pt;margin:0;line-height:1.05}
+h3{font-size:12.5pt;font-weight:600;margin:3.6mm 0 1.4mm;color:var(--acc-d)}
+p{font-size:10.2pt;line-height:1.52;margin:0 0 2.6mm}
+.lead{font-size:11pt;line-height:1.55;color:#4A4450}
+ul{margin:0 0 2.6mm;padding:0;list-style:none}
+li{font-size:10.2pt;line-height:1.48;padding-left:5mm;position:relative;margin-bottom:1.2mm}
+li::before{content:"";position:absolute;left:.6mm;top:2.1mm;width:2.2mm;height:2.2mm;border-radius:50%;background:var(--acc)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.box{background:var(--acc-soft);border-radius:4mm;padding:3.6mm 4.6mm;margin:2.4mm 0}
+.box > :last-child{margin-bottom:0}
+.box.line{background:transparent;border:1.4px solid var(--acc)}
+.label{display:flex;align-items:center;gap:2mm;margin:0 0 1.6mm;font-size:7.6pt;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--acc-d)}
+.label svg{width:4.2mm;height:4.2mm;flex:none}
+.illu{width:100%;display:block}
+.illu-wrap{background:var(--acc-soft);border-radius:6mm;overflow:hidden;margin:1mm 0 4mm}
+.muted{color:var(--muted)}
+.small{font-size:8.8pt;line-height:1.45}
+strong{font-weight:800}
+.tag{display:inline-block;font-size:7.8pt;font-weight:800;padding:.6mm 2.4mm;border-radius:99px;background:#fff;color:var(--acc-d);border:1px solid var(--acc);margin:0 1mm 1mm 0}
+
+/* Points à confirmer auprès de la PMI / du RPE */
+body[data-verif="on"] .v{text-decoration:underline dashed #D99A1E 1.3px;text-underline-offset:2px}
+body[data-verif="on"] .v::after{content:"*";color:#C5860C;font-weight:800;margin-left:.5mm}
+.vnote{display:none;font-size:7.6pt;color:#9A7016;margin:auto 0 0;padding-top:2mm}
+body[data-verif="on"] .vnote{display:block}
+
+/* Couverture */
+.cover{background:linear-gradient(170deg,#FFF6EA 0%,#FFFBF5 55%,#F3F7EF 100%)}
+.cover .inner{top:18mm;bottom:16mm;align-items:center;text-align:center}
+.cover h1{font-size:40pt;font-weight:700;line-height:1;margin:3mm 0 2mm;letter-spacing:-.01em}
+.cover .sub{font-size:13pt;color:var(--muted);margin:0 0 5mm}
+.cover .who{font-family:var(--serif);font-size:19pt;font-weight:600;margin:4mm 0 1mm}
+.cover .role{font-size:11pt;margin:0 0 4mm;color:#4A4450}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:2.4mm;margin-bottom:5mm}
+.chip{font-size:9pt;font-weight:700;background:#fff;border:1px solid #E7D9C8;border-radius:99px;padding:1.4mm 4mm}
+.cover .dates{margin-top:auto;font-size:9pt;color:var(--muted);border-top:1px solid var(--line);padding-top:3mm;width:100%}
+
+/* Sommaire */
+.toc{list-style:none;margin:2mm 0 0;padding:0;counter-reset:none}
+.toc li{padding:0;margin:0}
+.toc li::before{display:none}
+.toc a{display:flex;align-items:baseline;gap:3mm;padding:2.5mm 0;border-bottom:1px dashed #E2D5C5;color:var(--ink);text-decoration:none;font-size:11.5pt;font-weight:700}
+.toc a:hover{color:var(--terra)}
+.toc .n{flex:none;width:8mm;height:8mm;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-family:var(--serif);font-size:10.5pt;transform:translateY(1mm)}
+.toc .t{flex:1}
+.toc .t small{display:block;font-weight:600;font-size:8.6pt;color:var(--muted)}
+.toc .p{font-family:var(--serif);color:var(--muted)}
+
+/* Frise de la journée */
+.timeline{position:relative;margin:1mm 0 2mm;padding-left:23mm}
+.timeline::before{content:"";position:absolute;left:18.2mm;top:2mm;bottom:2mm;width:1.2mm;border-radius:1mm;background:linear-gradient(var(--sun),var(--terra),var(--plum))}
+.tl{position:relative;margin-bottom:2.2mm}
+.tl .h{position:absolute;left:-23mm;width:15mm;text-align:right;font-family:var(--serif);font-weight:600;font-size:10pt;color:var(--acc-d);top:.2mm}
+.tl::before{content:"";position:absolute;left:-6.3mm;top:1.3mm;width:3.4mm;height:3.4mm;border-radius:50%;background:#fff;border:1.2mm solid var(--acc)}
+.tl b{font-size:10.4pt;display:block}
+.tl span{font-size:9.4pt;color:#55505A;line-height:1.42;display:block}
+
+/* Tableau familiarisation */
+table.plan{width:100%;border-collapse:separate;border-spacing:0;font-size:9.4pt;margin:1mm 0 2.6mm}
+table.plan th{background:var(--acc);color:#fff;text-align:left;padding:1.8mm 3mm;font-weight:800}
+table.plan th:first-child{border-radius:3mm 0 0 0}
+table.plan th:last-child{border-radius:0 3mm 0 0}
+table.plan td{padding:1.7mm 3mm;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.38}
+table.plan tr:nth-child(even) td{background:#FFF6EE}
+
+/* Menus */
+.menu{background:#fff;border:1px solid var(--line);border-radius:4mm;padding:3mm 3.6mm}
+.menu b{display:block;font-family:var(--serif);font-size:10.4pt;color:var(--acc-d);margin-bottom:1mm}
+.menu span{display:block;font-size:9.2pt;line-height:1.45}
+
+/* Maquettes de l'application (données fictives) */
+.phone{width:66mm;margin:0 auto;background:#2E2A33;border-radius:8mm;padding:3.4mm 2.6mm 5mm;box-shadow:0 6px 18px rgba(50,40,30,.25)}
+.screen{background:#ECE7E0;border-radius:5.5mm;overflow:hidden;padding-bottom:2mm}
+.sbar{display:flex;align-items:center;gap:2.2mm;background:#fff;padding:2.2mm 3mm;font-size:7.6pt;font-weight:800;line-height:1.15;border-bottom:1px solid #E2DBD2}
+.sbar small{font-weight:600;color:var(--muted);font-size:6.6pt}
+.av{flex:none;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-family:var(--serif)}
+.bubble{position:relative;background:#fff;margin:2.6mm 2.6mm 0 2.6mm;border-radius:3.5mm 3.5mm 3.5mm 1mm;padding:2.6mm 3mm 4.4mm;font-size:7.5pt;line-height:1.42;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.bubble b{font-weight:800}
+.time{position:absolute;right:2.6mm;bottom:1.2mm;font-size:6.2pt;color:var(--muted)}
+.app{background:#fff;border:1px solid var(--line);border-radius:4mm;overflow:hidden;box-shadow:0 4px 14px rgba(50,40,30,.10)}
+.app-h{display:flex;justify-content:space-between;background:#4C7353;color:#fff;padding:2.4mm 3.6mm;font-size:8.4pt;font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;padding:3mm 3.2mm 1mm}
+.kpis div{background:#F4F8F2;border-radius:2.4mm;padding:2mm;text-align:center}
+.kpis b{display:block;font-family:var(--serif);font-size:11pt;color:#4C7353}
+.kpis span{font-size:6.6pt;color:var(--muted);line-height:1.2;display:block}
+.rates,.bars{padding:1.6mm 3.6mm}
+.rates div,.bars div{display:grid;grid-template-columns:24mm 1fr 14mm;align-items:center;gap:2mm;font-size:7.6pt;margin:1.3mm 0}
+.rates em,.bars em{font-style:normal;font-weight:800;color:#4C7353;text-align:right}
+.rates i{height:2.4mm;border-radius:2mm;background:linear-gradient(90deg,#7FA585 var(--p),#E8EEE6 var(--p))}
+.rates i.r3{--p:75%}.rates i.r4{--p:100%}
+.bars i{height:2.4mm;border-radius:2mm;background:linear-gradient(90deg,#E3AE3A var(--w),#F5EEDF var(--w))}
+.app-t{font-size:7.6pt;line-height:1.45;margin:1mm 3.6mm 3mm;padding-top:2mm;border-top:1px dashed var(--line)}
+
+/* Signature */
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:3mm}
+.sign div{border-bottom:1px solid #BFB2A3;height:14mm;font-size:8.6pt;color:var(--muted);display:flex;align-items:flex-start}
+.signature{font-family:var(--serif);font-style:italic;font-size:16pt;color:var(--terra);margin:2mm 0 0}
+
+/* Mobile */
+@media (max-width:760px){
+  .brand{display:none}
+  .toolbar{padding:0 8px;justify-content:center}
+  button{padding:7px 11px;font-size:13px}
+  #toc-btn{display:none}
+}
+
+/* ---------- Impression / export PDF ---------- */
+@page{size:A4 portrait;margin:0}
+@media print{
+  html,body{background:#fff}
+  .toolbar,.dots{display:none!important}
+  #stage{position:static!important;display:block!important;padding:0!important;overflow:visible!important}
+  #book{zoom:1!important;width:var(--pw);height:auto!important;margin:0!important}
+  .page{position:relative!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;margin:0!important;break-after:page;page-break-after:always;transition:none!important}
+  .page:last-child{break-after:auto;page-break-after:auto}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+</style>
+</head>
+<body data-verif="on">
+
+<!-- ============ Bibliothèque d'illustrations (SVG, sans visage) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="kid" viewBox="0 0 40 72">
+      <rect x="12" y="46" width="7" height="20" rx="3.5" style="fill:var(--pants,#5B6C8F)"/>
+      <rect x="21" y="46" width="7" height="20" rx="3.5" style="fill:var(--pants,#5B6C8F)"/>
+      <ellipse cx="15" cy="67" rx="5" ry="3" fill="#4A3F45"/><ellipse cx="25" cy="67" rx="5" ry="3" fill="#4A3F45"/>
+      <rect x="4" y="28" width="7" height="17" rx="3.5" style="fill:var(--shirt,#D7835F)"/>
+      <rect x="29" y="28" width="7" height="17" rx="3.5" style="fill:var(--shirt,#D7835F)"/>
+      <circle cx="7.5" cy="45.5" r="3.3" style="fill:var(--skin,#E8B98F)"/><circle cx="32.5" cy="45.5" r="3.3" style="fill:var(--skin,#E8B98F)"/>
+      <rect x="9" y="25" width="22" height="25" rx="10" style="fill:var(--shirt,#D7835F)"/>
+      <rect x="17" y="20" width="6" height="7" style="fill:var(--skin,#E8B98F)"/>
+      <circle cx="20" cy="13" r="11" style="fill:var(--skin,#E8B98F)"/>
+      <path d="M8.6 13C8.8 5.6 14 2 20 2s11.2 3.6 11.4 11C28 9.2 24.5 8.2 20 8.6S11.6 9.6 8.6 13z" style="fill:var(--hair,#3B2A22)"/>
+      <circle cx="13.5" cy="17" r="2.1" fill="#F09A86" opacity=".5"/><circle cx="26.5" cy="17" r="2.1" fill="#F09A86" opacity=".5"/>
+    </symbol>
+    <symbol id="adult" viewBox="0 0 50 120">
+      <rect x="15.5" y="80" width="8" height="34" rx="4" style="fill:var(--pants,#4F5B78)"/>
+      <rect x="26.5" y="80" width="8" height="34" rx="4" style="fill:var(--pants,#4F5B78)"/>
+      <ellipse cx="19" cy="115.5" rx="6" ry="3.4" fill="#4A3F45"/><ellipse cx="31" cy="115.5" rx="6" ry="3.4" fill="#4A3F45"/>
+      <rect x="4" y="40" width="8" height="34" rx="4" style="fill:var(--shirt,#9C7DB0)"/>
+      <rect x="38" y="40" width="8" height="34" rx="4" style="fill:var(--shirt,#9C7DB0)"/>
+      <circle cx="8" cy="74" r="4" style="fill:var(--skin,#D9A27A)"/><circle cx="42" cy="74" r="4" style="fill:var(--skin,#D9A27A)"/>
+      <path d="M13 46c0-6 5-10 12-10s12 4 12 10l3 38H10z" style="fill:var(--shirt,#9C7DB0)"/>
+      <rect x="21.5" y="30" width="7" height="8" style="fill:var(--skin,#D9A27A)"/>
+      <circle cx="25" cy="21" r="12.5" style="fill:var(--skin,#D9A27A)"/>
+      <path d="M12.3 22C12 12.5 17.5 7 25 7s13 5.5 12.7 15C34.5 16 30 14 25 14.5S15.6 16.5 12.3 22z" style="fill:var(--hair,#2E211C)"/>
+      <circle cx="25" cy="6.5" r="5.5" style="fill:var(--hair,#2E211C)"/>
+    </symbol>
+    <symbol id="tree" viewBox="0 0 60 90">
+      <rect x="27" y="48" width="6" height="40" rx="3" fill="#A07B57"/>
+      <circle cx="30" cy="34" r="22" style="fill:var(--leaf,#8DB48E)"/>
+      <circle cx="17" cy="45" r="13" style="fill:var(--leaf,#8DB48E)"/>
+      <circle cx="43" cy="44" r="14" style="fill:var(--leaf,#8DB48E)"/>
+      <circle cx="24" cy="26" r="7" fill="#fff" opacity=".18"/>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 60 60">
+      <g stroke="#F2C14E" stroke-width="4" stroke-linecap="round">
+        <path d="M30 3v8M30 49v8M3 30h8M49 30h8M11 11l5.5 5.5M43.5 43.5L49 49M49 11l-5.5 5.5M16.5 43.5L11 49"/>
+      </g>
+      <circle cx="30" cy="30" r="14" fill="#F4C65A"/>
+    </symbol>
+    <symbol id="cloud" viewBox="0 0 80 40">
+      <path d="M16 38h50a12 12 0 0 0 0-24 18 18 0 0 0-33-4A12 12 0 0 0 16 38z" fill="#fff"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 24 22">
+      <path d="M12 21C5 16 1 12 1 7a5.5 5.5 0 0 1 11-1.6A5.5 5.5 0 0 1 23 7c0 5-4 9-11 14z"/>
+    </symbol>
+    <symbol id="stroller" viewBox="0 0 76 62">
+      <path d="M8 26h46c0 13-10 20-23 20S8 39 8 26z" fill="#6F9FC8"/>
+      <path d="M8 26C8 12 18 4 31 4v22z" fill="#3C6A94"/>
+      <path d="M54 26l9-15h8" fill="none" stroke="#4A3F45" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="18" cy="53" r="7" fill="#4A3F45"/><circle cx="18" cy="53" r="2.5" fill="#E8DCCD"/>
+      <circle cx="45" cy="53" r="7" fill="#4A3F45"/><circle cx="45" cy="53" r="2.5" fill="#E8DCCD"/>
+    </symbol>
+    <symbol id="bear" viewBox="0 0 60 70">
+      <circle cx="14" cy="12" r="8" fill="#C99872"/><circle cx="46" cy="12" r="8" fill="#C99872"/>
+      <circle cx="14" cy="12" r="4" fill="#E9C7A6"/><circle cx="46" cy="12" r="4" fill="#E9C7A6"/>
+      <ellipse cx="30" cy="50" rx="19" ry="18" fill="#C99872"/>
+      <ellipse cx="30" cy="53" rx="10" ry="10" fill="#E9C7A6"/>
+      <circle cx="30" cy="24" r="17" fill="#C99872"/>
+      <ellipse cx="30" cy="29" rx="7" ry="5.5" fill="#E9C7A6"/>
+      <circle cx="24" cy="21" r="2" fill="#4A3F45"/><circle cx="36" cy="21" r="2" fill="#4A3F45"/>
+      <ellipse cx="30" cy="27" rx="2.6" ry="1.8" fill="#4A3F45"/>
+      <ellipse cx="11" cy="64" rx="7" ry="5" fill="#C99872"/><ellipse cx="49" cy="64" rx="7" ry="5" fill="#C99872"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 10.5v6M12 7.2v.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="13" rx="3" fill="currentColor"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="currentColor"/><rect x="10" y="18" width="4" height="1.4" rx=".7" fill="#fff"/></symbol>
+  </defs>
+</svg>
+
+<header class="toolbar">
+  <div class="brand">Projet d'accueil · <strong>Ouassila Zekiri</strong></div>
+  <nav class="tb-nav" aria-label="Navigation dans le livret">
+    <button class="round" id="prev" aria-label="Page précédente">‹</button>
+    <span id="counter" aria-live="polite">1 / 16</span>
+    <button class="round" id="next" aria-label="Page suivante">›</button>
+  </nav>
+  <div class="tb-actions">
+    <button id="toc-btn">Sommaire</button>
+    <button id="mode" aria-pressed="false">Lecture continue</button>
+    <button id="pdf" class="primary" title="Dans la fenêtre d'impression, choisir « Enregistrer au format PDF »">Exporter en PDF</button>
+  </div>
+</header>
+
+<main id="stage">
+<div id="book">
+
+<!-- =========================== 1. COUVERTURE =========================== -->
+<section class="page cover" data-acc="terra" aria-label="Couverture">
+  <div class="inner">
+    <p class="kicker">Livret d'accueil pour les parents</p>
+    <h1>Mon projet d'accueil</h1>
+    <p class="sub">Accueillir votre enfant avec douceur, sécurité et respect de son rythme</p>
+
+    <svg class="illu" viewBox="0 0 600 360" role="img" aria-label="Illustration : un immeuble calme entouré d'arbres, une adulte tenant la main d'un enfant, un autre enfant et une poussette, sous le soleil">
+      <circle cx="300" cy="230" r="230" fill="#FBEBDD"/>
+      <use href="#sun" x="455" y="22" width="78" height="78"/>
+      <use href="#cloud" x="70" y="40" width="110" height="55"/>
+      <use href="#cloud" x="370" y="95" width="80" height="40"/>
+      <!-- immeuble -->
+      <rect x="240" y="78" width="170" height="232" rx="8" fill="#F1D5C0"/>
+      <rect x="232" y="70" width="186" height="16" rx="6" fill="#D7835F"/>
+      <g fill="#FFF7EC" stroke="#E2B99C" stroke-width="2">
+        <rect x="262" y="104" width="34" height="38" rx="4"/><rect x="308" y="104" width="34" height="38" rx="4"/><rect x="354" y="104" width="34" height="38" rx="4"/>
+        <rect x="262" y="164" width="34" height="38" rx="4"/><rect x="308" y="164" width="34" height="38" rx="4"/><rect x="354" y="164" width="34" height="38" rx="4"/>
+        <rect x="262" y="224" width="34" height="38" rx="4"/><rect x="354" y="224" width="34" height="38" rx="4"/>
+      </g>
+      <!-- balcon fleuri -->
+      <rect x="300" y="200" width="50" height="6" rx="3" fill="#A3552F"/>
+      <g stroke="#A3552F" stroke-width="2.5"><path d="M305 206v14M315 206v14M325 206v14M335 206v14M345 206v14"/></g>
+      <rect x="300" y="219" width="50" height="4" rx="2" fill="#A3552F"/>
+      <circle cx="311" cy="195" r="5" fill="#E3AE3A"/><circle cx="321" cy="193" r="5" fill="#D7835F"/><circle cx="331" cy="196" r="5" fill="#9C7DB0"/>
+      <rect x="306" y="262" width="38" height="48" rx="5" fill="#A3552F"/>
+      <circle cx="336" cy="288" r="2.5" fill="#F4C65A"/>
+      <!-- sol -->
+      <path d="M0 300c120-26 230-30 330-20s190 6 270-14v94H0z" fill="#BFD6B8"/>
+      <path d="M0 322c140-18 260-16 360-6s170 2 240-10v54H0z" fill="#A6C59F"/>
+      <use href="#tree" x="120" y="170" width="92" height="138" style="--leaf:#8DB48E"/>
+      <use href="#tree" x="452" y="188" width="78" height="118" style="--leaf:#7FA585"/>
+      <!-- personnages -->
+      <use href="#adult" x="150" y="210" width="62" height="148" style="--skin:#D9A27A;--shirt:#9C7DB0;--hair:#2E211C"/>
+      <use href="#kid" x="203" y="276" width="44" height="80" style="--skin:#8D5A3B;--shirt:#E3AE3A;--hair:#1F1714;--pants:#3C6A94"/>
+      <use href="#kid" x="88" y="286" width="40" height="72" style="--skin:#F2CDAA;--shirt:#6F9FC8;--hair:#B8742E;--pants:#4C7353"/>
+      <use href="#stroller" x="420" y="296" width="82" height="66"/>
+      <use href="#heart" x="246" y="232" width="16" height="15" fill="#D7835F"/>
+      <use href="#heart" x="268" y="250" width="11" height="10" fill="#E3AE3A"/>
+    </svg>
+
+    <p class="who">Ouassila Zekiri</p>
+    <p class="role">Assistante maternelle agréée · Saint-Germain-en-Laye (Yvelines)</p>
+    <div class="chips">
+      <span class="chip">Agrément n° 028518</span>
+      <span class="chip">3 enfants de 0 à 3 ans</span>
+      <span class="chip">10 ans d'expérience</span>
+      <span class="chip">Du lundi au vendredi, 8h – 18h</span>
+    </div>
+    <p class="small" style="margin:0">19 rue Saint-Léger, 78100 Saint-Germain-en-Laye · <a href="tel:+33651815136" style="color:inherit">06 51 81 51 36</a> · <a href="mailto:ouassila.zekiri@yahoo.com" style="color:inherit">ouassila.zekiri@yahoo.com</a></p>
+    <p class="dates">Projet d'accueil construit le 20 décembre 2026 · actualisé le 20 décembre 2026</p>
+  </div>
+</section>
+
+<!-- =========================== 2. BIENVENUE =========================== -->
+<section class="page" data-acc="terra" aria-label="Mot de bienvenue">
+  <div class="corner"></div>
+  <div class="inner">
+    <header class="ch"><div><p class="kicker">Avant de commencer</p><h2>Bienvenue</h2></div></header>
+
+    <div class="illu-wrap">
+      <svg class="illu" viewBox="0 0 600 230" role="img" aria-label="Illustration : deux mains ouvertes qui portent un cœur, devant une porte ouverte">
+        <rect x="235" y="22" width="130" height="190" rx="10" fill="#fff"/>
+        <path d="M248 36h104v176H248z" fill="#F4C65A" opacity=".35"/>
+        <path d="M352 36l48 20v170l-48-14z" fill="#D7835F"/>
+        <circle cx="388" cy="132" r="4" fill="#F4C65A"/>
+        <path d="M150 210c10-40 40-62 80-66l70-6c12 0 14 18 2 20l-40 6" fill="none" stroke="#C99872" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M450 210c-10-40-40-62-80-66l-70-6c-12 0-14 18-2 20l40 6" fill="none" stroke="#8D5A3B" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+        <use href="#heart" x="262" y="62" width="76" height="70" fill="#D7835F"/>
+        <use href="#heart" x="120" y="50" width="20" height="18" fill="#E3AE3A"/>
+        <use href="#heart" x="470" y="80" width="26" height="24" fill="#9C7DB0"/>
+        <use href="#sun" x="500" y="14" width="56" height="56"/>
+      </svg>
+    </div>
+
+    <p class="lead">Chers parents,</p>
+    <p>Vous cherchez une personne de confiance pour accueillir votre enfant pendant que vous travaillez. C'est une décision importante, et je mesure la confiance que vous me faites.</p>
+    <p>Je suis assistante maternelle agréée à Saint-Germain-en-Laye depuis 2016. Depuis dix ans, j'accueille chez moi des tout-petits, des premiers mois jusqu'à leur entrée à l'école.</p>
+    <p>Ce livret vous explique simplement et concrètement comment je travaille : la familiarisation, le déroulement d'une journée, les repas, le sommeil, la santé et la façon dont nous communiquerons. Il complète le contrat de travail que nous signerons ensemble et peut y être annexé.</p>
+    <p>Prenez le temps de le lire et notez vos questions : nous en parlerons ensemble lors de notre entretien. Il n'y a pas de petite question quand il s'agit de votre enfant.</p>
+    <p>Mon objectif est simple : que votre enfant se sente bien, en sécurité, qu'il grandisse à son rythme dans un cadre calme et chaleureux, et que vous partiez travailler l'esprit tranquille.</p>
+    <p class="signature">Ouassila</p>
+  </div>
+  <footer class="pf"><span>Projet d'accueil · Ouassila Zekiri</span><b>2</b></footer>
+</section>
+
+<!-- =========================== 3. SOMMAIRE =========================== -->
+<section class="page" data-acc="sun" aria-label="Sommaire">
+  <div class="corner"></div>
+  <div class="inner">
+    <header class="ch"><div><p class="kicker">Pour vous repérer</p><h2>Sommaire</h2></div></header>
+    <ol class="toc">
+      <li><a href="#p4"><span class="n" style="background:var(--terra)">1</span><span class="t">Présentation<small>Qui je suis, mon parcours, mon foyer</small></span><span class="p">4</span></a></li>
+      <li><a href="#p6"><span class="n" style="background:var(--sage)">2</span><span class="t">La familiarisation<small>Deux semaines pour faire connaissance</small></span><span class="p">6</span></a></li>
+      <li><a href="#p7"><span class="n" style="background:var(--sun)">3</span><span class="t">La journée type<small>Des repères, sans rigidité</small></span><span class="p">7</span></a></li>
+      <li><a href="#p8"><span class="n" style="background:var(--sky)">4</span><span class="t">Activités et sorties<small>Jouer, découvrir, bouger</small></span><span class="p">8</span></a></li>
+      <li><a href="#p9"><span class="n" style="background:var(--terra)">5</span><span class="t">Repas et alimentation<small>Une cuisine maison et variée</small></span><span class="p">9</span></a></li>
+      <li><a href="#p10"><span class="n" style="background:var(--plum)">6</span><span class="t">Sécurité et santé<small>Prévenir, réagir, informer</small></span><span class="p">10</span></a></li>
+      <li><a href="#p11"><span class="n" style="background:var(--sky)">7</span><span class="t">Hygiène et soins<small>Change, propreté, lavage des mains</small></span><span class="p">11</span></a></li>
+      <li><a href="#p12"><span class="n" style="background:var(--plum)">8</span><span class="t">Le sommeil<small>Dormir en sécurité, à son rythme</small></span><span class="p">12</span></a></li>
+      <li><a href="#p13"><span class="n" style="background:var(--sage)">9</span><span class="t">La communication<small>Échanges, rapport quotidien, application de suivi</small></span><span class="p">13</span></a></li>
+      <li><a href="#p15"><span class="n" style="background:var(--sun)">10</span><span class="t">Le cadre pratique<small>Horaires, congés, autorisations</small></span><span class="p">15</span></a></li>
+      <li><a href="#p16"><span class="n" style="background:var(--terra)">♥</span><span class="t">Mot de conclusion<small>et accusé de lecture</small></span><span class="p">16</span></a></li>
+    </ol>
+    <div class="box" style="margin-top:6mm">
+      <p class="label"><svg style="color:var(--acc)"><use href="#i-info"/></svg>En un coup d'œil</p>
+      <div class="grid3">
+        <p class="small" style="margin:0"><strong>10 ans</strong><br>d'expérience, agréée depuis 2016</p>
+        <p class="small" style="margin:0"><strong>3 enfants</strong><br>de 0 à 3 ans au maximum</p>
+        <p class="small" style="margin:0"><strong>8h – 18h</strong><br>du lundi au vendredi</p>
+        <p class="small" style="margin:0"><strong>Secourisme</strong><br>SST recyclé tous les 2 ans</p>
+        <p class="small" style="margin:0"><strong>Cuisine maison</strong><br>repas préparés chaque jour</p>
+        <p class="small" style="margin:0"><strong>Rapport par SMS</strong><br>chaque jour, pour chaque enfant</p>
+      </div>
+    </div>
+  </div>
+  <footer class="pf"><span>Projet d'accueil · Ouassila Zekiri</span><b>3</b></footer>
+</section>
+
+<!-- =========================== 4. PRÉSENTATION (1/2) =========================== -->
+<section class="page" id="p4" data-acc="terra" aria-label="1. Présentation">
+  <div class="corner"></div>
+  <div class="inner">
+    <header class="ch"><div class="ch-num">1</div><div><p class="kicker">Rubrique 1</p><h2>Présentation</h2></div></header>
+
+    <div class="illu-wrap">
+      <svg class="illu" viewBox="0 0 600 200" role="img" aria-label="Illustration : une adulte assise sur un tapis de jeu avec trois jeunes enfants et des cubes">
+        <ellipse cx="300" cy="178" rx="230" ry="22" fill="#F3C9AE"/>
+        <ellipse cx="300" cy="176" rx="190" ry="15" fill="#fff" opacity=".5"/>
+        <use href="#adult" x="270" y="40" width="58" height="140" style="--skin:#D9A27A;--shirt:#D7835F;--hair:#2E211C"/>
+        <use href="#kid" x="190" y="104" width="40" height="72" style="--skin:#F2CDAA;--shirt:#6F9FC8;--hair:#B8742E;--pants:#4C7353"/>
+        <use href="#kid" x="365" y="108" width="38" height="68" style="--skin:#8D5A3B;--shirt:#E3AE3A;--hair:#1F1714;--pants:#9C7DB0"/>
+        <use href="#kid" x="420" y="120" width="32" height="58" style="--skin:#C68B59;--shirt:#7FA585;--hair:#3B2A22;--pants:#3C6A94"/>
+        <rect x="140" y="152" width="20" height="20" rx="3" fill="#6F9FC8"/><rect x="152" y="134" width="20" height="20" rx="3" fill="#E3AE3A"/><rect x="164" y="152" width="20" height="20" rx="3" fill="#D7835F"/>
+        <circle cx="470" cy="164" r="10" fill="#9C7DB0"/>
+        <use href="#heart" x="335" y="30" width="22" height="20" fill="#D7835F"/>
+        <use href="#sun" x="520" y="12" width="50" height="50"/>
+      </svg>
+    </div>
+
+    <h3>Qui suis-je ?</h3>
+    <p>Je m'appelle <strong>Ouassila Zekiri</strong>. Je suis assistante maternelle agréée par le Département des Yvelines (service de Protection Maternelle et Infantile, PMI) depuis le <strong>15 février 2016</strong>. Mon agrément a été <strong>renouvelé le 16 février 2026</strong>, pour cinq ans. Il m'autorise à accueillir <strong>jusqu'à trois enfants âgés de 0 à 3 ans</strong>.</p>
+    <p>Ce métier est mon premier métier auprès des enfants, et je l'exerce depuis <strong>dix ans</strong>. Au fil de ces années, j'ai accompagné de nombreuses familles et des enfants de tous âges, du bébé de quelques mois à l'enfant prêt pour l'école.</p>
+    <p>J'accueille les bébés avec plaisir. J'aime particulièrement accompagner les enfants <strong>à partir d'un an</strong>, à l'âge où ils découvrent l'autonomie : marcher, manger seuls, s'exprimer, jouer avec les autres.</p>
+
+    <h3>Ce qui compte pour moi</h3>
+    <div class="grid2">
+      <ul>
+        <li><strong>Le calme</strong> : un cadre paisible, sans écran, où l'enfant peut jouer et se reposer sereinement.</li>
+        <li><strong>Le respect du rythme</strong> de chaque enfant pour le sommeil, les repas et les apprentissages.</li>
+      </ul>
+      <ul>
+        <li><strong>La cuisine maison</strong> : des repas préparés chaque jour, variés et adaptés à l'âge.</li>
+        <li><strong>La transparence</strong> : un rapport de la journée envoyé par SMS chaque jour.</li>
+      </ul>
+    </div>
+    <p class="small muted">Je m'appuie sur la Charte nationale pour l'accueil du jeune enfant (arrêté du 23 septembre 2021), qui place le bien-être, l'éveil et le respect de l'enfant au cœur de l'accueil.</p>
+  </div>
+  <footer class="pf"><span>1 · Présentation</span><b>4</b></footer>
+</section>
+
+<!-- =========================== 5. PRÉSENTATION (2/2) =========================== -->
+<section class="page" id="p5" data-acc="terra" aria-label="1. Présentation (suite)">
+  <div class="corner"></div>
+  <div class="inner">
+    <header class="ch"><div class="ch-num">1</div><div><p class="kicker">Rubrique 1 · suite</p><h2>Formation et cadre de vie</h2></div></header>
+
+    <div class="illu-wrap">
+      <svg class="illu" viewBox="0 0 600 170" role="img" aria-label="Illustration : un diplôme, une trousse de secours et des livres, à côté d'un immeuble avec balcon fleuri">
+        <rect x="70" y="40" width="130" height="96" rx="8" fill="#fff"/>
+        <rect x="86" y="58" width="98" height="8" rx="4" fill="#E2B99C"/><rect x="86" y="76" width="74" height="6" rx="3" fill="#F1D5C0"/><rect x="86" y="90" width="84" height="6" rx="3" fill="#F1D5C0"/>
+        <circle cx="168" cy="116" r="14" fill="#E3AE3A"/><path d="M160 128l-4 16 12-6 12 6-4-16" fill="#D7835F"/>
+        <rect x="232" y="66" width="96" height="70" rx="10" fill="#D96B5F"/>
+        <rect x="262" y="56" width="36" height="14" rx="5" fill="none" stroke="#A84438" stroke-width="5"/>
+        <path d="M280 82v38M261 101h38" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+        <rect x="350" y="108" width="80" height="14" rx="3" fill="#6F9FC8"/><rect x="356" y="94" width="72" height="14" rx="3" fill="#7FA585"/><rect x="352" y="80" width="76" height="14" rx="3" fill="#9C7DB0"/>
+        <rect x="460" y="34" width="90" height="110" rx="6" fill="#F1D5C0"/>
+        <g fill="#FFF7EC"><rect x="472" y="48" width="26" height="24" rx="3"/><rect x="512" y="48" width="26" height="24" rx="3"/><rect x="472" y="86" width="26" height="24" rx="3"/><rect x="512" y="86" width="26" height="24" rx="3"/></g>
+        <rect x="506" y="78" width="38" height="4" rx="2" fill="#A3552F"/>
+        <circle cx="514" cy="74" r="4" fill="#D7835F"/><circle cx="524" cy="73" r="4" fill="#E3AE3A"/><circle cx="534" cy="75" r="4" fill="#9C7DB0"/>
+        <path d="M30 150h540" stroke="#E2B99C" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <h3>Mes formations</h3>
+    <ul>
+      <li><strong>Formation obligatoire des assistantes maternelles agréées</strong> (120 heures), suivie en deux temps : au début de mon agrément en 2016, puis dans les années suivantes.</li>
+      <li><strong>Sauveteur Secouriste du Travail (SST)</strong> : formation initiale en 2016, puis recyclage <strong>tous les deux ans</strong> depuis.</li>
+      <li><strong>Formations continues</strong> :
+        <span class="tag">Droits et devoirs de l'assistante maternelle</span>
+        <span class="tag">Le projet d'accueil</span>
+        <span class="tag">Maltraitance et enfants en danger</span>
+        <span class="tag">Langue des signes (2026)</span>
+      </li>
+    </ul>
+    <p>Me former régulièrement me permet de rester à jour sur les besoins des jeunes enfants et sur les bonnes pratiques de sécurité.</p>
+
+    <h3>Mon foyer et mon logement</h3>
+    <p>Je vis avec mon mari et notre fille. Nous n'avons <strong>pas d'animaux</strong>. Nous habitons un <strong>appartement F3 au 2<sup>e</sup> étage</strong>, avec ascenseur et balcon, à Saint-Germain-en-Laye, une ville calme et agréable pour les promenades.</p>
+    <div class="grid2">
+      <ul>
+        <li><strong>Le salon</strong> : un espace de jeu aménagé pour les enfants.</li>
+        <li><strong>Deux chambres</strong> pour la sieste, au calme.</li>
+      </ul>
+      <ul>
+        <li><strong>La salle de bain</strong> pour les changes et les soins.</li>
+        <li><strong>La cuisine</strong>, où je prépare les repas maison.</li>
+      </ul>
+    </div>
+
+    <div class="box line">
+      <p class="label"><svg style="color:var(--acc)"><use href="#i-phone"/></svg>Me contacter</p>
+      <div class="grid2" style="gap:3mm">
+        <p class="small" style="margin:0"><strong>Ouassila Zekiri</strong><br>19 rue Saint-Léger<br>78100 Saint-Germain-en-Laye</p>
+        <p class="small" style="margin:0">Tél. <strong>06 51 81 51 36</strong><br>ouassila.zekiri@yahoo.com<br>Agrément n° 028518 · Assurance RC pro : MAE</p>
+      </div>
+    </div>
+  </div>
+  <footer class="pf"><span>1 · Présentation</span><b>5</b></footer>
+</section>
+
+<!-- =========================== 6. FAMILIARISATION =========================== -->
+<section class="page" id="p6" data-acc="sage" aria-label="2. La familiarisation">
+  <div class="corner"></div>
+  <div class="inner">
+    <header class="ch"><div class="ch-num">2</div><div><p class="kicker">Rubrique 2</p><h2>La familiarisation</h2></div></header>
+
+    <div class="illu-wrap">
+      <svg class="illu" viewBox="0 0 600 170" role="img" aria-label="Illustration : un petit sac ouvert d'où sortent un doudou ours, une tétine, un biberon, une couche et des vêtements">
+        <path d="M150 70h170l-12 90H162z" fill="#7FA585"/>
+        <path d="M190 70c0-26 14-40 45-40s45 14 45 40" fill="none" stroke="#4C7353" stroke-width="8" stroke-linecap="round"/>
+        <rect x="150" y="66" width="170" height="14" rx="5" fill="#4C7353"/>
+        <use href="#bear" x="196" y="16" width="70" height="82"/>
+        <rect x="350" y="62" width="34" height="76" rx="12" fill="#fff" stroke="#6F9FC8" stroke-width="4"/>
+        <rect x="350" y="96" width="34" height="42" rx="10" fill="#E3EDF7"/>
+        <path d="M358 62v-12a9 9 0 0 1 18 0v12z" fill="#F4C65A"/>
+        <circle cx="430" cy="92" r="14" fill="#9C7DB0"/><ellipse cx="430" cy="114" rx="7" ry="11" fill="#9C7DB0"/><circle cx="430" cy="92" r="6" fill="#F0E8F5"/>
+        <path d="M465 88h66l-8 44h-50z" fill="#fff" stroke="#E2D5C5" stroke-width="3"/>
+        <path d="M480 88c6 14 30 14 36 0" fill="none" stroke="#E2D5C5" stroke-width="3"/>
+        <path d="M60 110l26-14 14 10 14-10 26 14-10 14-10-4v34H80v-34l-10 4z" fill="#D7835F"/>
+        <use href="#heart" x="300" y="22" width="20" height="18" fill="#D7835F"/>
+      </svg>
+    </div>
+
+    <p class="lead">La familiarisation (on dit aussi « adaptation ») permet à votre enfant, à vous et à moi de faire connaissance <strong>en douceur</strong>. Elle dure <strong>deux semaines</strong>.</p>
+
+    <h3>Avant le premier jour : notre entretien</h3>
+    <p>Nous prenons le temps de parler de votre enfant : son sommeil, ses repas, ses habitudes, ses rituels, ce qui le rassure, sa santé. Selon vos questions, ce rendez-vous dure de moins d'une heure à environ deux heures. C'est aussi le moment de signer le contrat.</p>
+
+    <h3>Le déroulement (exemple)</h3>
+    <table class="plan">
+      <tr><th style="width:27%">Période</th><th>Ce qui se passe</th></tr>
+      <tr><td><strong>Premiers jours</strong></td><td>Courts temps d'accueil (1 à 2 heures). Vous restez un moment avec nous, puis vous partez en disant au revoir.</td></tr>
+      <tr><td><strong>Fin de la 1<sup>re</sup> semaine</strong></td><td>Une matinée entière, puis une matinée avec le repas.</td></tr>
+      <tr><td><strong>2<sup>e</sup> semaine</strong></td><td>Les journées s'allongent : repas, sieste, goûter… jusqu'à une journée complète.</td></tr>
+    </table>
+    <p class="small muted" style="margin-top:-1mm">Ce rythme est un repère : je l'adapte à votre enfant et à vos horaires de reprise du travail.</p>
+
+    <div class="grid2">
+      <div class="box">
+        <p class="label"><svg style="color:var(--acc)"><use href="#i-bag"/></svg>À apporter</p>
+        <ul style="margin:0">
+          <li>Doudou et tétine (si besoin)</li>
+          <li>Vêtements de rechange</li>
+          <li>Couches</li>
+          <li>Biberon habituel</li>
+        </ul>
+      </div>
+      <div class="box">
+        <p class="label"><svg style="color:var(--acc)"><use href="#i-info"/></svg>Bon à savoir</p>
+        <p class="small">Ne partez jamais « en cachette » : un au revoir court et confiant aide votre enfant à comprendre que vous revenez.</p>
+        <p class="small">La familiarisation fait partie du contrat : les heures réalisées sont <span class="v">rémunérées</span>.</p>
+      </div>
+    </div>
+    <p class="vnote">* Point à confirmer auprès de la PMI des Yvelines ou du Relais Petite Enfance.</p>
+  </div>
+  <footer class="pf"><span>2 · La familiarisation</span><b>6</b></footer>
+</section>
+
+<!-- =========================== 7. JOURNÉE TYPE =========================== -->
+<section class="page" id="p7" data-acc="sun" aria-label="3. La journée type">
+  <div class="corner"></div>
+  <div class="inner">
+    <header class="ch"><div class="ch-num">3</div><div><p class="kicker">Rubrique 3</p><h2>La journée type</h2></div></header>
+
+    <div class="illu-wrap">
+      <svg class="illu" viewBox="0 0 600 140" role="img" aria-label="Illustration : un arc allant du soleil du matin à la lune du soir, avec une horloge au centre">
+        <path d="M70 128C120 30 480 30 530 128" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/>
+        <use href="#sun" x="40" y="62" width="64" height="64"/>
+        <path d="M546 92a22 22 0 1 1-26-30 17 17 0 0 0 26 30z" fill="#9C7DB0"/>
+        <circle cx="508" cy="46" r="3" fill="#9C7DB0"/><circle cx="560" cy="56" r="2.5" fill="#9C7DB0"/>
+        <circle cx="300" cy="74" r="44" fill="#fff"/><circle cx="300" cy="74" r="44" fill="none" stroke="#E3AE3A" stroke-width="6"/>
+        <path d="M300 74V46M300 74l20 12" stroke="#33303A" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="300" cy="74" r="4" fill="#D7835F"/>
+        <use href="#kid" x="170" y="64" width="30" height="54" style="--skin:#C68B59;--shirt:#D7835F;--hair:#1F1714"/>
+        <use href="#kid" x="400" y="64" width="30" height="54" style="--skin:#F2CDAA;--shirt:#6F9FC8;--hair:#8A5A2B;--pants:#9C7DB0"/>
+      </svg>
+    </div>
+
+    <p>J'accueille les enfants <strong>du lundi au vendredi, de 8h00 à 18h00</strong>. Les horaires ci-dessous sont des <strong>repères</strong> : chaque enfant garde son propre rythme, surtout les plus petits.</p>
+
+    <div class="timeline">
+      <div class="tl"><span class="h">8h – 9h</span><b>Arrivées et transmissions</b><span>Un temps calme pour se dire bonjour. Vous me racontez la nuit et le matin. Le petit-déjeuner est pris à la maison.</span></div>
+      <div class="tl"><span class="h">9h</span><b>Jeux libres et activité d'éveil</b><span>Construction, livres, comptines, dessin, pâte à modeler…</span></div>
+      <div class="tl"><span class="h">9h45</span><b>Sortie</b><span>Parc, promenade, Relais Petite Enfance ou salle de jeux GIMINI, selon le jour et la météo.</span></div>
+      <div class="tl"><span class="h">11h30</span><b>Repas</b><span>Repas maison, en douceur. On se lave les mains avant et après.</span></div>
+      <div class="tl"><span class="h">12h30</span><b>Change et sieste</b><span>Chacun dort selon son besoin. Aucun enfant n'est réveillé sans raison.</span></div>
+      <div class="tl"><span class="h">15h30</span><b>Réveils échelonnés et goûter</b><span>Change, puis un goûter simple : fruit, laitage, pain ou gâteau.</span></div>
+      <div class="tl"><span class="h">16h – 18h</span><b>Jeux calmes et départs</b><span>Lecture, musique, jeux d'imitation. Je vous raconte la journée, et le rapport part par SMS.</span></div>
+    </div>
+
+    <div class="grid2">
+      <div class="box">
+        <p class="label"><svg style="color:var(--acc)"><use href="#i-check"/></svg>Pour les bébés</p>
+        <p class="small">Biberons et siestes à la demande, selon le rythme donné par vous et par l'enfant. Temps d'éveil sur tapis, portage dans les bras, sorties en poussette.</p>
+      </div>
+      <div class="box">
+        <p class="label"><svg style="color:var(--acc)"><use href="#i-check"/></svg>Pour les plus grands</p>
+        <p class="small">Un rythme commun qui rassure, et des petits pas vers l'autonomie : manger seul, se laver les mains, ranger les jouets, s'habiller.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="pf"><span>3 · La journée type</span><b>7</b></footer>
+</section>
+
+<!-- =========================== 8. ACTIVITÉS =========================== -->
+<section class="page" id="p8" data-acc="sky" aria-label="4. Activités et sorties">
+  <div class="corner"></div>
+  <div class="inner">
+    <header class="ch"><div class="ch-num">4</div><div><p class="kicker">Rubrique 4</p><h2>Activités et sorties</h2></div></header>
+
+    <div class="illu-wrap">
+      <svg class="illu" viewBox="0 0 600 180" role="img" aria-label="Illustration : des enfants se promènent au parc, l'un en poussette ; au premier plan, des cubes, un livre et des notes de musique">
+        <path d="M0 140c150-26 300-26 600-6v46H0z" fill="#BFD6B8"/>
+        <use href="#tree" x="20" y="40" width="70" height="104" style="--leaf:#8DB48E"/>
+        <use href="#tree" x="505" y="34" width="76" height="114" style="--leaf:#7FA585"/>
+        <use href="#cloud" x="250" y="10" width="80" height="40"/>
+        <use href="#adult" x="150" y="44" width="46" height="110" style="--skin:#D9A27A;--shirt:#6F9FC8;--hair:#2E211C"/>
+        <use href="#stroller" x="190" y="102" width="62" height="50"/>
+        <use href="#kid" x="118" y="98" width="32" height="58" style="--skin:#8D5A3B;--shirt:#E3AE3A;--hair:#1F1714;--pants:#D7835F"/>
+        <use href="#kid" x="90" y="100" width="30" height="54" style="--skin:#F2CDAA;--shirt:#9C7DB0;--hair:#B8742E;--pants:#3C6A94"/>
+        <rect x="330" y="120" width="26" height="26" rx="4" fill="#D7835F"/><rect x="360" y="120" width="26" height="26" rx="4" fill="#E3AE3A"/><rect x="345" y="94" width="26" height="26" rx="4" fill="#7FA585"/>
+        <path d="M410 146l38-8 38 8v-36l-38-8-38 8z" fill="#fff" stroke="#3C6A94" stroke-width="3"/><path d="M448 102v44" stroke="#3C6A94" stroke-width="3"/>
+        <g fill="#9C7DB0"><circle cx="440" cy="62" r="7"/><rect x="445" y="34" width="3.5" height="28"/><circle cx="470" cy="56" r="7"/><rect x="475" y="28" width="3.5" height="28"/><rect x="445" y="28" width="33.5" height="6"/></g>
+      </svg>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 style="margin-top:0">À la maison</h3>
+        <p>Les activités suivent l'âge et l'envie de chaque enfant. Je propose, je n'impose pas : jouer librement fait aussi grandir.</p>
+        <ul>
+          <li>Lecture d'histoires et imagiers</li>
+          <li>Chansons, comptines et jeux de doigts</li>
+          <li>Cubes, encastrements et puzzles</li>
+          <li>Dessin, coloriage et pâte à modeler</li>
+          <li>Jeux d'imitation, peluches et poupées</li>
+          <li>Jeux à plusieurs, pour apprendre à partager</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Dehors</h3>
+        <p>Nous sortons presque tous les jours quand la météo le permet.</p>
+        <ul>
+          <li><strong>Une fois par semaine au Relais Petite Enfance (RPE)</strong> : salles de jeux et ateliers d'éveil avec d'autres enfants et assistantes maternelles.</li>
+          <li><strong>Une fois par semaine chez GIMINI</strong> : salles de jeux privées, sur le même principe.</li>
+          <li><strong>Parcs, squares et promenades</strong> dans Saint-Germain-en-Laye : toboggan, jeux, découverte de la nature.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="box">
+        <p class="label"><svg style="color:var(--acc)"><use href="#i-check"/></svg>Sécurité en sortie</p>
+        <p class="small">Les plus petits sont en poussette (simple ou double). Les plus grands marchent à pied, en me donnant la main ou en tenant la poussette. Les déplacements se font <strong>à pied, sans voiture</strong>. Les sorties sont autorisées par écrit dans le contrat.</p>
+      </div>
+      <div class="box">
+        <p class="label"><svg style="color:var(--acc)"><use href="#i-info"/></svg>Pas d'écran</p>
+        <p class="small">Aucun écran pour les enfants : ni télévision, ni tablette. Pour les comptines, la musique passe par mon téléphone, <strong>posé à l'écart, écran caché</strong> : les enfants écoutent, ils ne regardent pas.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="pf"><span>4 · Activités et sorties</span><b>8</b></footer>
+</section>
+
+<!-- =========================== 9. REPAS =========================== -->
+<section class="page" id="p9" data-acc="terra" aria-label="5. Repas et alimentation">
+  <div class="corner"></div>
+  <div class="inner">
+    <header class="ch"><div class="ch-num">5</div><div><p class="kicker">Rubrique 5</p><h2>Repas et alimentation</h2></div></header>
+
+    <div class="illu-wrap">
+      <svg class="illu" viewBox="0 0 600 160" role="img" aria-label="Illustration : une assiette de légumes, un bol de soupe fumante, des fruits et un biberon">
+        <ellipse cx="300" cy="150" rx="260" ry="10" fill="#EFC9B1"/>
+        <circle cx="200" cy="92" r="56" fill="#fff"/><circle cx="200" cy="92" r="44" fill="#FFF6EE"/>
+        <circle cx="182" cy="80" r="14" fill="#7FA585"/><circle cx="176" cy="74" r="7" fill="#8DB48E"/>
+        <path d="M200 98c14-10 30-6 30 6s-16 14-30 8z" fill="#E3AE3A"/>
+        <rect x="170" y="104" width="30" height="12" rx="6" fill="#D7835F" transform="rotate(-14 185 110)"/>
+        <path d="M290 92h110c0 32-24 50-55 50s-55-18-55-50z" fill="#6F9FC8"/>
+        <ellipse cx="345" cy="92" rx="55" ry="11" fill="#F4C65A"/>
+        <path d="M330 70c-8-10 8-16 0-28M350 72c-8-10 8-16 0-28M370 70c-8-10 8-16 0-28" fill="none" stroke="#C9B8A6" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="450" cy="118" r="20" fill="#D96B5F"/><path d="M450 98c2-8 8-10 12-10" stroke="#4C7353" stroke-width="3" fill="none"/>
+        <ellipse cx="492" cy="124" rx="14" ry="16" fill="#E3AE3A"/>
+        <rect x="80" y="64" width="28" height="70" rx="11" fill="#fff" stroke="#9C7DB0" stroke-width="4"/>
+        <rect x="80" y="92" width="28" height="42" rx="9" fill="#F0E8F5"/>
+        <path d="M86 64v-10a8 8 0 0 1 16 0v10z" fill="#F4C65A"/>
+      </svg>
+    </div>
+
+    <h3 style="margin-top:0">Une cuisine maison</h3>
+    <p>Dans la grande majorité des cas, <strong>je prépare les repas à la maison</strong>, chaque jour, avec des produits frais et de saison. Les menus sont variés et adaptés à l'âge : textures, quantités, peu de sel et de sucre. Je cuisine aussi des <strong>plats traditionnels d'Algérie</strong>, mon pays d'origine, adaptés aux tout-petits : une belle façon de découvrir de nouveaux goûts. L'indemnité de repas est prévue au contrat.</p>
+
+    <div class="grid2">
+      <div>
+        <h3>Bébés et diversification</h3>
+        <ul>
+          <li>Vous fournissez le <strong>lait infantile</strong> ; je prépare les biberons selon vos indications.</li>
+          <li>Le <strong>lait maternel</strong> est le bienvenu : apporté congelé, dans un sac isotherme, avec la date notée.</li>
+          <li>La diversification suit les conseils de votre médecin. Un aliment nouveau est d'abord goûté à la maison.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Allergies et régimes</h3>
+        <ul>
+          <li>Les allergies sont notées dès l'entretien. Si besoin, un <strong>PAI</strong> (protocole écrit avec le médecin) est mis en place.</li>
+          <li>Tous les régimes et choix familiaux sont respectés (sans porc, végétarien…).</li>
+          <li>L'eau est proposée tout au long de la journée.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="label" style="margin-top:2mm"><svg style="color:var(--acc)"><use href="#i-info"/></svg>Exemples de repas servis</p>
+    <div class="grid3">
+      <div class="menu"><b>Lundi</b><span>Soupe de légumes</span><span>Poisson et riz</span><span>Yaourt · fruit</span></div>
+      <div class="menu"><b>Mardi</b><span>Légumes et viande</span><span>Pâtes</span><span>Fromage · compote</span></div>
+      <div class="menu"><b>Jeudi</b><span>Quiche aux légumes</span><span>Lentilles</span><span>Laitage · fruit</span></div>
+    </div>
+    <p class="small muted" style="margin-top:2mm"><strong>Le goûter</strong> : fruit, laitage, pain ou gâteau. Les bonbons restent exceptionnels (anniversaire, fête).</p>
+  </div>
+  <footer class="pf"><span>5 · Repas et alimentation</span><b>9</b></footer>
+</section>
+
+<!-- =========================== 10. SÉCURITÉ ET SANTÉ =========================== -->
+<section class="page" id="p10" data-acc="plum" aria-label="6. Sécurité et santé">
+  <div class="corner"></div>
+  <div class="inner">
+    <header class="ch"><div class="ch-num">6</div><div><p class="kicker">Rubrique 6</p><h2>Sécurité et santé</h2></div></header>
+
+    <div class="illu-wrap">
+      <svg class="illu" viewBox="0 0 600 140" role="img" aria-label="Illustration : un bouclier avec un cœur, une trousse de secours et un thermomètre">
+        <path d="M300 14l70 24v36c0 34-30 52-70 62-40-10-70-28-70-62V38z" fill="#9C7DB0"/>
+        <use href="#heart" x="268" y="44" width="64" height="58" fill="#fff"/>
+        <rect x="120" y="56" width="80" height="60" rx="10" fill="#D96B5F"/>
+        <rect x="145" y="46" width="30" height="14" rx="5" fill="none" stroke="#A84438" stroke-width="5"/>
+        <path d="M160 72v28M146 86h28" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+        <rect x="420" y="40" width="18" height="70" rx="9" fill="#fff" stroke="#6F9FC8" stroke-width="4"/>
+        <circle cx="429" cy="112" r="14" fill="#D96B5F"/><rect x="425" y="70" width="8" height="40" rx="4" fill="#D96B5F"/>
+        <use href="#heart" x="480" y="40" width="22" height="20" fill="#E3AE3A"/>
+        <use href="#heart" x="70" y="30" width="18" height="16" fill="#7FA585"/>
+      </svg>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 style="margin-top:0">Un logement aménagé</h3>
+        <ul>
+          <li>Produits ménagers, médicaments et objets dangereux rangés hors de portée.</li>
+          <li>Prises protégées, portes et fenêtres surveillées. Le balcon n'est jamais accessible sans moi.</li>
+          <li>Jouets adaptés à l'âge, vérifiés et nettoyés régulièrement.</li>
+          <li>Une trousse de premiers secours toujours complète.</li>
+        </ul>
+        <h3>L'enfant malade</h3>
+        <p>Je ne peux pas accueillir un enfant qui a une <strong>forte fièvre</strong>, une <strong>gastro-entérite</strong> ou une <span class="v">maladie contagieuse</span> : c'est pour son confort et pour protéger les autres enfants. Si votre enfant tombe malade chez moi, je vous appelle pour que vous veniez le chercher.</p>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Les médicaments</h3>
+        <p>Je donne un médicament uniquement avec une <strong>ordonnance</strong> et une <strong>autorisation écrite</strong> des parents. Le paracétamol en cas de fièvre n'est donné que <span class="v">selon le protocole signé</span> avec vous.</p>
+        <h3>Les vaccins</h3>
+        <p>Les <span class="v">vaccinations obligatoires</span> doivent être à jour. Une copie du carnet de vaccination m'est remise.</p>
+        <h3>En cas d'accident</h3>
+        <p>Formée au secourisme (SST), je fais les premiers gestes, j'appelle <strong>le 15</strong> si nécessaire, puis je vous préviens immédiatement. J'informe la <span class="v">PMI en cas d'accident grave</span>.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="box">
+        <p class="label"><svg style="color:var(--acc)"><use href="#i-check"/></svg>Qui peut venir chercher l'enfant ?</p>
+        <p class="small">Uniquement les parents et les <strong>personnes autorisées par écrit</strong>, sur présentation d'une pièce d'identité. Sans autorisation, je ne confie pas l'enfant.</p>
+      </div>
+      <div class="box">
+        <p class="label"><svg style="color:var(--acc)"><use href="#i-info"/></svg>Assurance</p>
+        <p class="small">Je suis assurée en responsabilité civile professionnelle auprès de la <strong>MAE</strong>. Attestation disponible sur demande.</p>
+      </div>
+    </div>
+    <p class="vnote">* Points à confirmer auprès de la PMI des Yvelines.</p>
+  </div>
+  <footer class="pf"><span>6 · Sécurité et santé</span><b>10</b></footer>
+</section>
+
+<!-- =========================== 11. HYGIÈNE =========================== -->
+<section class="page" id="p11" data-acc="sky" aria-label="7. Hygiène et soins">
+  <div class="corner"></div>
+  <div class="inner">
+    <header class="ch"><div class="ch-num">7</div><div><p class="kicker">Rubrique 7</p><h2>Hygiène et soins</h2></div></header>
+
+    <div class="illu-wrap">
+      <svg class="illu" viewBox="0 0 600 160" role="img" aria-label="Illustration : des mains savonnées entourées de bulles, une serviette et un petit pot">
+        <g fill="#fff" stroke="#6F9FC8" stroke-width="3"><circle cx="120" cy="50" r="18"/><circle cx="160" cy="30" r="10"/><circle cx="460" cy="40" r="16"/><circle cx="500" cy="70" r="9"/><circle cx="420" cy="22" r="7"/></g>
+        <path d="M230 140c-6-40 4-70 30-80l40-10c12-2 16 14 4 18l-20 6 50-6c10 0 10 14 0 16l-40 6" fill="none" stroke="#C99872" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M370 140c6-40-4-70-30-80l-40-10" fill="none" stroke="#8D5A3B" stroke-width="16" stroke-linecap="round"/>
+        <g fill="#fff" opacity=".95"><circle cx="300" cy="72" r="12"/><circle cx="318" cy="60" r="8"/><circle cx="286" cy="58" r="7"/></g>
+        <rect x="60" y="100" width="90" height="44" rx="8" fill="#9C7DB0"/><rect x="60" y="112" width="90" height="8" fill="#F0E8F5"/>
+        <path d="M470 110h70c0 22-14 34-35 34s-35-12-35-34z" fill="#E3AE3A"/><rect x="462" y="104" width="86" height="10" rx="5" fill="#F4C65A"/>
+      </svg>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 style="margin-top:0">Le change</h3>
+        <p>Je change l'enfant régulièrement et chaque fois que c'est nécessaire, sur un plan de change réservé à cet usage. C'est un moment d'attention : je parle à l'enfant, je lui explique ce que je fais.</p>
+        <h3>Les soins du quotidien</h3>
+        <ul>
+          <li>Lavage du nez au sérum physiologique quand il est encombré.</li>
+          <li>Toilette après le repas (visage, mains).</li>
+          <li>Un bain seulement si c'est vraiment nécessaire, et je vous en informe.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Le lavage des mains</h3>
+        <p>Les enfants se lavent les mains <strong>avant et après le repas</strong>, au <strong>retour de sortie</strong> et après être allés au pot. Je me lave les mains avant chaque repas et après chaque change.</p>
+        <h3>L'apprentissage de la propreté</h3>
+        <p>Il se fait <strong>au rythme de l'enfant</strong>, quand il est prêt, et <strong>en accord avec vous</strong> : nous avançons ensemble, de la même façon à la maison et chez moi. Sans forcer, sans gronder, en valorisant chaque réussite.</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <p class="label"><svg style="color:var(--acc)"><use href="#i-bag"/></svg>Fournis par les parents</p>
+      <div class="grid2" style="gap:3mm">
+        <ul style="margin:0">
+          <li>Couches</li>
+          <li>Liniment ou lingettes, crème pour le change</li>
+          <li>Sérum physiologique</li>
+        </ul>
+        <ul style="margin:0">
+          <li>Vêtements de rechange, marqués au nom de l'enfant</li>
+          <li>Selon la saison : chapeau, crème solaire, bonnet</li>
+          <li>Pour la propreté : culottes et rechanges en plus</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted">Les jouets et le matériel sont nettoyés régulièrement, et les pièces sont aérées chaque jour.</p>
+  </div>
+  <footer class="pf"><span>7 · Hygiène et soins</span><b>11</b></footer>
+</section>
+
+<!-- =========================== 12. SOMMEIL =========================== -->
+<section class="page" id="p12" data-acc="plum" aria-label="8. Le sommeil">
+  <div class="corner"></div>
+  <div class="inner">
+    <header class="ch"><div class="ch-num">8</div><div><p class="kicker">Rubrique 8</p><h2>Le sommeil</h2></div></header>
+
+    <div class="illu-wrap">
+      <svg class="illu" viewBox="0 0 600 170" role="img" aria-label="Illustration : un lit à barreaux avec un doudou ours, sous une lune et des étoiles">
+        <path d="M470 60a34 34 0 1 1-40-46 26 26 0 0 0 40 46z" fill="#F4C65A"/>
+        <g fill="#fff"><circle cx="120" cy="34" r="4"/><circle cx="170" cy="60" r="3"/><circle cx="520" cy="110" r="3.5"/><circle cx="380" cy="30" r="3"/><circle cx="80" cy="90" r="3"/></g>
+        <rect x="190" y="70" width="220" height="80" rx="10" fill="#fff"/>
+        <g stroke="#9C7DB0" stroke-width="6" stroke-linecap="round"><path d="M190 60v100M410 60v100M190 70h220M190 140h220"/><path d="M220 70v70M250 70v70M280 70v70M310 70v70M340 70v70M370 70v70" stroke-width="4"/></g>
+        <rect x="200" y="122" width="200" height="16" rx="6" fill="#E3EDF7"/>
+        <use href="#bear" x="330" y="90" width="38" height="44"/>
+        <path d="M140 150h320" stroke="#684A7D" stroke-width="5" stroke-linecap="round"/>
+        <text x="480" y="150" font-family="Fraunces, Georgia, serif" font-size="26" fill="#fff" opacity=".9">z z</text>
+      </svg>
+    </div>
+
+    <p class="lead">Le sommeil est essentiel pour grandir. Chez moi, chaque enfant dort <strong>selon ses besoins</strong>, dans un endroit calme.</p>
+
+    <div class="grid2">
+      <div>
+        <h3 style="margin-top:0">Où dort votre enfant ?</h3>
+        <p>Deux chambres sont réservées à la sieste. Chaque enfant a <strong>son propre lit</strong>, adapté à son âge. La pièce est aérée, dans la pénombre, à une température agréable.</p>
+        <h3>Respect des rythmes</h3>
+        <p>Je guette les signes de fatigue : bâillements, yeux frottés, agitation. Les bébés dorment à la demande. Les plus grands font une sieste après le repas. <strong>Je ne réveille pas un enfant qui dort</strong>, sauf demande particulière dont nous aurons parlé ensemble.</p>
+        <h3>Le rituel d'endormissement</h3>
+        <p>Une histoire ou une chanson douce, le doudou, les mêmes gestes chaque jour : ces repères aident l'enfant à se laisser aller au sommeil.</p>
+      </div>
+      <div>
+        <div class="box">
+          <p class="label"><svg style="color:var(--acc)"><use href="#i-check"/></svg>Couchage sécurisé des bébés</p>
+          <ul style="margin:0">
+            <li>Couché <strong>sur le dos</strong>, toujours.</li>
+            <li>Dans une <strong>gigoteuse</strong> adaptée à sa taille.</li>
+            <li>Matelas ferme, <strong>sans oreiller, couverture, couette ni tour de lit</strong>.</li>
+            <li>Rien autour du cou (collier, attache-tétine longue).</li>
+            <li>Je vais voir régulièrement les enfants qui dorment.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <p class="label"><svg style="color:var(--acc)"><use href="#i-info"/></svg>Doudou et tétine</p>
+          <p class="small">Ils sont les bienvenus et restent à disposition pour dormir ou se consoler. Pensez à les apporter chaque jour (ou un doudou « de chez Ouassila » qui reste ici).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="pf"><span>8 · Le sommeil</span><b>12</b></footer>
+</section>
+
+<!-- =========================== 13. COMMUNICATION =========================== -->
+<section class="page" id="p13" data-acc="sage" aria-label="9. La communication">
+  <div class="corner"></div>
+  <div class="inner">
+    <header class="ch"><div class="ch-num">9</div><div><p class="kicker">Rubrique 9</p><h2>La communication</h2></div></header>
+
+    <div class="illu-wrap">
+      <svg class="illu" viewBox="0 0 600 170" role="img" aria-label="Illustration : un téléphone affichant des bulles de message avec des icônes de repas, de sieste et de jeu">
+        <rect x="250" y="12" width="100" height="150" rx="16" fill="#33303A"/>
+        <rect x="258" y="26" width="84" height="122" rx="8" fill="#fff"/>
+        <rect x="266" y="36" width="60" height="18" rx="9" fill="#E5EFE3"/>
+        <rect x="274" y="62" width="60" height="18" rx="9" fill="#7FA585"/>
+        <rect x="266" y="88" width="66" height="18" rx="9" fill="#E5EFE3"/>
+        <rect x="282" y="114" width="52" height="18" rx="9" fill="#7FA585"/>
+        <g>
+          <circle cx="160" cy="60" r="30" fill="#fff"/><path d="M146 60h28M150 52c4-6 16-6 20 0" stroke="#D7835F" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <circle cx="110" cy="122" r="24" fill="#fff"/><path d="M118 116a10 10 0 1 1-12-14 8 8 0 0 0 12 14z" fill="#9C7DB0"/>
+          <circle cx="440" cy="60" r="30" fill="#fff"/><rect x="426" y="48" width="12" height="12" rx="2" fill="#E3AE3A"/><rect x="442" y="48" width="12" height="12" rx="2" fill="#6F9FC8"/><rect x="434" y="62" width="12" height="12" rx="2" fill="#D7835F"/>
+          <circle cx="490" cy="122" r="24" fill="#fff"/><use href="#heart" x="478" y="111" width="24" height="22" fill="#D7835F"/>
+        </g>
+        <path d="M190 64c22 0 40 6 56 18M130 112c40 0 80-10 116-20M410 64c-22 0-40 6-56 18M466 118c-40 0-80-10-116-20" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 6"/>
+      </svg>
+    </div>
+
+    <p class="lead">Une bonne relation entre nous est la base d'un accueil réussi. Elle repose sur <strong>la confiance, le respect et l'échange</strong>.</p>
+
+    <div class="grid2">
+      <div>
+        <h3 style="margin-top:0">Le matin</h3>
+        <p>Quelques minutes pour me dire comment s'est passée la nuit, si l'enfant a mangé, s'il a reçu un médicament, s'il y a un changement (heure de départ, personne qui vient le chercher).</p>
+        <h3>Le soir</h3>
+        <p>Je vous raconte de vive voix les moments importants de la journée : un progrès, une émotion, une petite chute.</p>
+      </div>
+      <div>
+        <div class="box">
+          <p class="label"><svg style="color:var(--acc)"><use href="#i-phone"/></svg>Le rapport de la journée par SMS</p>
+          <p class="small">Chaque jour, vous recevez par SMS un <strong>rapport de la journée</strong> de votre enfant : heures d'arrivée et de départ, repas et boissons, sieste, activités et sorties, humeur, soins (changes, lavage de nez) et petits soucis de santé éventuels.</p>
+          <p class="small">Chaque mois, je vous propose aussi un <strong>bilan</strong> qui résume le mois de votre enfant. <em>Exemples page suivante.</em></p>
+        </div>
+      </div>
+    </div>
+
+    <h3>Faire le point ensemble</h3>
+    <p>Nous faisons un point à la fin de la familiarisation, puis chaque fois que vous ou moi le souhaitons. Si quelque chose ne va pas, <strong>parlons-en rapidement</strong>, calmement et sans la présence de l'enfant : la plupart des petits désaccords se règlent par une simple discussion. Le Relais Petite Enfance peut aussi nous accompagner si besoin.</p>
+    <div class="box line">
+      <p class="small" style="margin:0"><strong>Notre engagement mutuel</strong> : politesse et bienveillance ; respect de vos choix éducatifs et de votre culture ; <strong>discrétion professionnelle</strong> (je ne parle pas de votre famille à d'autres personnes) ; respect des horaires et des engagements du contrat, de part et d'autre.</p>
+    </div>
+  </div>
+  <footer class="pf"><span>9 · La communication</span><b>13</b></footer>
+</section>
+
+<!-- =========================== 14. APPLICATION DE SUIVI =========================== -->
+<section class="page" id="p14" data-acc="sage" aria-label="9. Mon application de suivi">
+  <div class="corner"></div>
+  <div class="inner">
+    <header class="ch"><div class="ch-num">9</div><div><p class="kicker">Rubrique 9 · suite</p><h2>Mon application de suivi</h2></div></header>
+
+    <p class="lead">Pour travailler avec <strong>sérieux et transparence</strong>, j'utilise chaque jour une application de gestion conçue pour mon activité d'assistante maternelle. Elle m'aide à tout noter, à ne rien oublier et à vous rendre compte précisément de la journée de votre enfant.</p>
+
+    <div class="grid2" style="align-items:start;margin-top:2mm">
+      <div>
+        <p class="label"><svg style="color:var(--acc)"><use href="#i-phone"/></svg>Le rapport du jour, reçu par SMS</p>
+        <div class="phone">
+          <div class="screen">
+            <div class="sbar"><span class="av">O</span><span>Ouassila Zekiri<br><small>Assistante maternelle</small></span></div>
+            <div class="bubble">
+              Bonjour,<br><br>
+              Voici le rapport de la journée de Lina.<br><br>
+              <b>Arrivée</b> : 8 h 05 – <b>Départ</b> : 17 h 50.<br><br>
+              <b>Repas</b> : A bien bu de l'eau, Soupe, Légumes, Poisson, Yaourt / Fromage, Fruits.<br>
+              <b>Activités</b> : Parc / Jardin, Toboggan, Lecture / Histoire, Chansons / Musique, Sieste.<br>
+              <b>Humeur</b> : Joyeuse, Câline.<br><br>
+              Bien cordialement,<br>Ouassila Zekiri
+              <span class="time">17:52 ✓✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="label"><svg style="color:var(--acc)"><use href="#i-info"/></svg>Le bilan du mois</p>
+        <div class="app">
+          <div class="app-h"><span>Bilan mensuel · Lina</span><span>Novembre</span></div>
+          <div class="kpis">
+            <div><b>18 / 20</b><span>jours accueillis</span></div>
+            <div><b>9,1 h</b><span>par jour en moyenne</span></div>
+            <div><b>8 h 15</b><span>arrivée moyenne</span></div>
+          </div>
+          <div class="rates">
+            <div><span>Humeur</span><i class="r4"></i><em>Très bien</em></div>
+            <div><span>Sommeil et repos</span><i class="r3"></i><em>Bien</em></div>
+            <div><span>Alimentation</span><i class="r3"></i><em>Bien</em></div>
+            <div><span>Éveil et sorties</span><i class="r4"></i><em>Très bien</em></div>
+          </div>
+          <div class="bars">
+            <div><span>Légumes</span><i style="--w:70%"></i><em>70 %</em></div>
+            <div><span>Fruits</span><i style="--w:80%"></i><em>80 %</em></div>
+            <div><span>Eau</span><i style="--w:95%"></i><em>95 %</em></div>
+            <div><span>Sieste</span><i style="--w:90%"></i><em>90 %</em></div>
+          </div>
+          <p class="app-t">Un mois serein : Lina a beaucoup profité des sorties au parc et des histoires. Santé : un petit rhume en milieu de mois, sans fièvre.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:4mm">
+      <p class="label"><svg style="color:var(--acc)"><use href="#i-check"/></svg>Ce que l'application m'aide à suivre</p>
+      <div class="grid2" style="gap:3mm">
+        <ul style="margin:0">
+          <li>Le contrat, les horaires et les absences prévues</li>
+          <li>Les déclarations Pajemploi et les bulletins de salaire, chaque mois</li>
+          <li>Les heures réelles d'arrivée et de départ</li>
+        </ul>
+        <ul style="margin:0">
+          <li>Les allergies, le médecin traitant et les personnes autorisées</li>
+          <li>Le rapport de chaque journée et le bilan de chaque mois</li>
+          <li>Les documents utiles de l'enfant (autorisations, ordonnances)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted">Ces informations sont confidentielles et servent uniquement au suivi de l'accueil de votre enfant. <em>Exemples ci-dessus avec des données fictives.</em></p>
+  </div>
+  <footer class="pf"><span>9 · La communication</span><b>14</b></footer>
+</section>
+
+<!-- =========================== 15. CADRE PRATIQUE =========================== -->
+<section class="page" id="p15" data-acc="sun" aria-label="10. Le cadre pratique">
+  <div class="corner"></div>
+  <div class="inner">
+    <header class="ch"><div class="ch-num">10</div><div><p class="kicker">Rubrique 10</p><h2>Le cadre pratique</h2></div></header>
+
+    <div class="illu-wrap">
+      <svg class="illu" viewBox="0 0 600 140" role="img" aria-label="Illustration : un calendrier, une horloge et un contrat avec un stylo">
+        <rect x="110" y="24" width="120" height="100" rx="10" fill="#fff"/>
+        <rect x="110" y="24" width="120" height="26" rx="10" fill="#D7835F"/><rect x="110" y="40" width="120" height="10" fill="#D7835F"/>
+        <g fill="#F8E6DB"><rect x="124" y="60" width="18" height="14" rx="3"/><rect x="148" y="60" width="18" height="14" rx="3"/><rect x="172" y="60" width="18" height="14" rx="3"/><rect x="196" y="60" width="18" height="14" rx="3"/><rect x="124" y="82" width="18" height="14" rx="3"/><rect x="172" y="82" width="18" height="14" rx="3"/><rect x="196" y="82" width="18" height="14" rx="3"/><rect x="124" y="104" width="18" height="14" rx="3"/><rect x="148" y="104" width="18" height="14" rx="3"/></g>
+        <rect x="148" y="82" width="18" height="14" rx="3" fill="#E3AE3A"/>
+        <circle cx="300" cy="74" r="44" fill="#fff"/><circle cx="300" cy="74" r="44" fill="none" stroke="#7FA585" stroke-width="6"/>
+        <path d="M300 74V48M300 74h20" stroke="#33303A" stroke-width="5" stroke-linecap="round"/>
+        <rect x="390" y="20" width="96" height="112" rx="8" fill="#fff"/>
+        <g fill="#F1E3C4"><rect x="404" y="38" width="68" height="7" rx="3.5"/><rect x="404" y="54" width="56" height="7" rx="3.5"/><rect x="404" y="70" width="64" height="7" rx="3.5"/><rect x="404" y="86" width="48" height="7" rx="3.5"/></g>
+        <path d="M410 114c8-8 14 6 22-2s14 4 20-2" fill="none" stroke="#3C6A94" stroke-width="3" stroke-linecap="round"/>
+        <rect x="470" y="60" width="12" height="70" rx="4" fill="#6F9FC8" transform="rotate(30 476 95)"/>
+      </svg>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3 style="margin-top:0">Horaires et retards</h3>
+        <p>J'accueille de <strong>8h00 à 18h00</strong>, du lundi au vendredi, selon les horaires fixés au contrat. En cas de retard, prévenez-moi dès que possible par SMS ou par téléphone. Des retards répétés seront abordés ensemble, comme prévu au contrat.</p>
+        <h3>Mes congés</h3>
+        <p>Je vous communique mes dates de congés <strong>le plus tôt possible</strong> dans l'année, selon les <span class="v">règles de la convention collective</span>. Nous essayons de les accorder avec les vôtres.</p>
+        <h3>Les absences de votre enfant</h3>
+        <p>Prévenez-moi dès que possible. La rémunération des absences suit <span class="v">le contrat et la convention collective</span> (cas de la maladie justifiée par un certificat médical, par exemple).</p>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Le contrat de travail</h3>
+        <p>Vous êtes mon employeur. Nous signons ensemble un contrat écrit, conforme à la <span class="v">convention collective nationale des assistants maternels du particulier employeur</span>. La déclaration et la rémunération passent par Pajemploi. Ce livret peut être annexé au contrat.</p>
+        <h3>Droit à l'image</h3>
+        <p>Je prends des photos de votre enfant <strong>seulement avec votre accord écrit</strong>. Elles vous sont réservées et ne sont <strong>jamais publiées</strong> sur les réseaux sociaux.</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <p class="label"><svg style="color:var(--acc)"><use href="#i-check"/></svg>Documents à prévoir à la signature</p>
+      <div class="grid2" style="gap:3mm">
+        <ul style="margin:0">
+          <li>Copie du carnet de vaccination</li>
+          <li>Nom et téléphone du médecin traitant</li>
+          <li>Liste des personnes autorisées à venir chercher l'enfant</li>
+        </ul>
+        <ul style="margin:0">
+          <li>Autorisations écrites : sorties, photos, médicaments</li>
+          <li>Attestation d'assurance responsabilité civile des parents</li>
+          <li>PAI ou ordonnances, si besoin</li>
+        </ul>
+      </div>
+    </div>
+    <p class="vnote">* Points à confirmer auprès de la PMI des Yvelines ou du Relais Petite Enfance.</p>
+  </div>
+  <footer class="pf"><span>10 · Le cadre pratique</span><b>15</b></footer>
+</section>
+
+<!-- =========================== 15. CONCLUSION =========================== -->
+<section class="page" id="p16" data-acc="terra" aria-label="Mot de conclusion">
+  <div class="corner"></div>
+  <div class="inner">
+    <header class="ch"><div><p class="kicker">Pour terminer</p><h2>Mot de conclusion</h2></div></header>
+
+    <div class="illu-wrap">
+      <svg class="illu" viewBox="0 0 600 190" role="img" aria-label="Illustration : trois enfants vus de dos marchent main dans la main vers un soleil levant, au milieu de ballons">
+        <circle cx="300" cy="170" r="90" fill="#F4C65A" opacity=".55"/>
+        <circle cx="300" cy="170" r="60" fill="#F4C65A"/>
+        <path d="M0 160c150-20 450-20 600 0v30H0z" fill="#BFD6B8"/>
+        <use href="#kid" x="230" y="96" width="40" height="72" style="--skin:#8D5A3B;--shirt:#6F9FC8;--hair:#1F1714;--pants:#4C7353"/>
+        <use href="#kid" x="272" y="92" width="42" height="76" style="--skin:#F2CDAA;--shirt:#D7835F;--hair:#B8742E;--pants:#3C6A94"/>
+        <use href="#kid" x="316" y="100" width="38" height="68" style="--skin:#C68B59;--shirt:#9C7DB0;--hair:#3B2A22;--pants:#D7835F"/>
+        <g><path d="M120 120v-50" stroke="#C9B8A6" stroke-width="2"/><ellipse cx="120" cy="54" rx="18" ry="22" fill="#D7835F"/>
+           <path d="M150 128v-62" stroke="#C9B8A6" stroke-width="2"/><ellipse cx="150" cy="46" rx="16" ry="20" fill="#6F9FC8"/>
+           <path d="M460 124v-58" stroke="#C9B8A6" stroke-width="2"/><ellipse cx="460" cy="48" rx="18" ry="22" fill="#E3AE3A"/>
+           <path d="M490 130v-50" stroke="#C9B8A6" stroke-width="2"/><ellipse cx="490" cy="64" rx="15" ry="19" fill="#9C7DB0"/></g>
+        <use href="#heart" x="290" y="40" width="26" height="24" fill="#D7835F"/>
+      </svg>
+    </div>
+
+    <p>Confier son enfant est un grand pas. J'espère que ce livret vous a permis de mieux me connaître et de comprendre comment je travaille au quotidien.</p>
+    <p>Mon engagement est d'offrir à votre enfant un accueil <strong>calme, attentif et chaleureux</strong>, où il peut jouer, découvrir, se reposer et grandir à son rythme. Nous serons partenaires : vous restez les premiers éducateurs de votre enfant, et je vous accompagne avec mon expérience.</p>
+    <p>Ce projet d'accueil évolue avec le temps et avec mes formations. Je le mets à jour régulièrement et je vous informe de chaque changement important.</p>
+    <p>Merci pour votre confiance. Je suis à votre disposition pour toute question.</p>
+    <p class="signature" style="margin-bottom:5mm">Ouassila Zekiri</p>
+
+    <div class="box line" style="margin-top:auto">
+      <p class="label"><svg style="color:var(--acc)"><use href="#i-check"/></svg>Accusé de lecture (à joindre au contrat)</p>
+      <p class="small">Nous, parents de l'enfant ………………………………………………, déclarons avoir reçu et lu le projet d'accueil de Mme Ouassila Zekiri, assistante maternelle agréée.</p>
+      <div class="sign">
+        <div>Fait à ……………………… le ……… / ……… / ………</div>
+        <div>&nbsp;</div>
+        <div>Signature du parent 1</div>
+        <div>Signature du parent 2</div>
+      </div>
+      <div class="sign" style="grid-template-columns:1fr;margin-top:2mm"><div>Signature de l'assistante maternelle</div></div>
+    </div>
+  </div>
+  <footer class="pf"><span>Projet d'accueil construit le 20/12/2026 · actualisé le 20/12/2026</span><b>16</b></footer>
+</section>
+
+</div>
+</main>
+
+<div class="dots" id="dots" role="tablist" aria-label="Pages"></div>
+
+<script>
+(function(){
+  var PAGE_W = 793.7, PAGE_H = 1122.5;
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var book = document.getElementById('book');
+  var stage = document.getElementById('stage');
+  var counter = document.getElementById('counter');
+  var dotsBox = document.getElementById('dots');
+  var modeBtn = document.getElementById('mode');
+  var cur = 0;
+
+  pages.forEach(function(p, i){
+    var d = document.createElement('button');
+    d.setAttribute('aria-label', 'Aller à la page ' + (i + 1));
+    d.addEventListener('click', function(){ go(i); });
+    dotsBox.appendChild(d);
+  });
+  var dots = dotsBox.querySelectorAll('button');
+
+  function fit(){
+    var z;
+    if (document.body.classList.contains('flow')) {
+      z = Math.min((window.innerWidth - 24) / PAGE_W, 1.15);
+    } else {
+      z = Math.min((stage.clientWidth - 24) / PAGE_W, (stage.clientHeight - 16) / PAGE_H);
+    }
+    book.style.setProperty('--z', Math.max(z, 0.2).toFixed(4));
+  }
+
+  function go(i, fromHash){
+    cur = Math.max(0, Math.min(pages.length - 1, i));
+    if (document.body.classList.contains('flow')) {
+      pages[cur].scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    pages.forEach(function(p, k){
+      p.classList.toggle('active', k === cur);
+      p.classList.toggle('past', k < cur);
+      p.setAttribute('aria-hidden', document.body.classList.contains('flow') ? 'false' : String(k !== cur));
+    });
+    for (var k = 0; k < dots.length; k++) dots[k].setAttribute('aria-current', String(k === cur));
+    counter.textContent = (cur + 1) + ' / ' + pages.length;
+    if (!fromHash) history.replaceState(null, '', '#p' + (cur + 1));
+  }
+
+  document.getElementById('prev').addEventListener('click', function(){ go(cur - 1); });
+  document.getElementById('next').addEventListener('click', function(){ go(cur + 1); });
+  document.getElementById('toc-btn').addEventListener('click', function(){ go(2); });
+  document.getElementById('pdf').addEventListener('click', function(){ window.print(); });
+  modeBtn.addEventListener('click', function(){
+    var on = document.body.classList.toggle('flow');
+    modeBtn.setAttribute('aria-pressed', String(on));
+    modeBtn.textContent = on ? 'Mode livre' : 'Lecture continue';
+    fit(); go(cur);
+  });
+
+  // Liens du sommaire
+  document.querySelectorAll('.toc a').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var n = parseInt(a.getAttribute('href').replace('#p', ''), 10);
+      go(n - 1);
+    });
+  });
+
+  // Clavier et balayage
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') go(cur + 1);
+    if (e.key === 'ArrowLeft'  || e.key === 'PageUp')   go(cur - 1);
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End')  go(pages.length - 1);
+  });
+  var sx = null, sy = null;
+  stage.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+  stage.addEventListener('touchend', function(e){
+    if (sx === null || document.body.classList.contains('flow')) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  });
+
+  // Petits écrans : lecture continue par défaut
+  if (window.innerWidth < 600) { document.body.classList.add('flow'); modeBtn.textContent = 'Mode livre'; modeBtn.setAttribute('aria-pressed','true'); }
+
+  window.addEventListener('resize', fit);
+  var start = parseInt((location.hash || '').replace('#p', ''), 10);
+  fit();
+  go(isNaN(start) ? 0 : start - 1, true);
+
+  // Contrôle de mise en page : signale tout débordement de contenu dans la console
+  window.addEventListener('load', function(){
+    pages.forEach(function(p, i){
+      var inner = p.querySelector('.inner');
+      if (inner && inner.scrollHeight > inner.clientHeight + 1) {
+        p.setAttribute('data-overflow', String(inner.scrollHeight - inner.clientHeight));
+        console.warn('Page ' + (i + 1) + ' : contenu trop long de ' + (inner.scrollHeight - inner.clientHeight) + ' px');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
